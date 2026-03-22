@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hội Thoại</title>
+    <style>
+        :root {
+            --color1: #fbfbfb;
+            --color3: #393535;
+            --color4: #fbfbfb;
+            --color12: #393535;
+            --structure-bg: rgba(254,156,4,0.5);
+            
+            --padding-top: 100px;
+            --padding-bottom: 100px;
+            --padding-left: 60px;
+            --padding-right: 60px;
+
+            --title-font-size: 90px;
+            --title-color: #393535;
+            --neirong-line-height: 2.2;
+            
+            --character-column-width: 150px;
+            --char-box-height: 1.2;
+
+            /* 2 thông số điều chỉnh khoảng cách nội dung */
+            --content-top-margin: 10px;     /* Khoảng cách từ nội dung đến lề trên (sau phần tiêu đề) */
+            --content-bottom-margin: 300px;  /* Khoảng cách từ nội dung đến lề dưới */
+
+            /* Thông số điều chỉnh vị trí audio controls so với chân trang */
+            --audio-bottom-position: 80px;  /* Khoảng cách từ đáy trang lên */
+        }
+
+        body {
+            background-color: #1a1a1a;
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding-bottom: 80px;
+        }
+
+        #infoBox { 
+            width: 100%; 
+            max-width: 800px;
+            height: 150px; 
+            margin: 0 auto 0px auto; 
+            border: 2px solid #7ab9ac; 
+            background: #59a898; 
+            color: #ffffff; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: clamp(40px, 5vw, 90px);
+            font-weight: bold;
+        }
+
+        #contactBox { 
+            width: 100%; 
+            max-width: 800px;
+            height: 45px; 
+            margin: 0 auto 0px auto; 
+            border: 1px solid #7ab9ac; 
+            background: #59a898; 
+            color: #ffe120; /*ffe120 ffd300*/
+            display: flex; 
+            align-items: center; 
+            justify-content: left; 
+            padding-left: 20px;
+            font-size: clamp(12px, 2vw, 25px); 
+            font-weight: bold;
+        }
+                #ChuThich { 
+            width: 100%; 
+            max-width: 800px;
+            height: 45px; 
+            margin: 0 auto 0px auto; 
+            border: 1px solid #7ab9ac; 
+            background: #59a898; 
+            color: #ffe120; /*ffe120 ffd300*/
+            display: flex; 
+            align-items: center; 
+            justify-content: left; 
+            padding-left: 20px;
+            font-size: clamp(12px, 2vw, 20px); 
+            font-weight: nomal;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+            padding: 0 10px;
+            box-sizing: border-box;
+            margin-top: var(--content-top-margin);
+            margin-bottom: var(--content-bottom-margin);
+        }
+
+        .text-box {
+            width: 100%;
+            max-width: 1500px;
+            padding: var(--padding-top) var(--padding-right) var(--padding-bottom) var(--padding-left);
+            border: 10px solid var(--color1);
+            background-color: var(--color4);
+            font-size: 50px;
+            color: var(--color3);
+            line-height: var(--neirong-line-height);
+            text-align: justify;
+            box-sizing: border-box;
+        }
+
+        .title {
+            font-size: var(--title-font-size);
+            font-weight: bold;
+            color: var(--title-color);
+            text-align: center;
+            margin-bottom: 30px;
+            display: block;
+            line-height: 1;
+        }
+
+        .dialogue-grid {
+            display: grid;
+            grid-template-columns: var(--character-column-width) 1fr;
+            gap: 40px;
+            margin-bottom: 25px;
+            align-items: start;
+            width: 100%;
+        }
+
+        .dialogue-content {
+            text-align: left;
+            padding-top: 5px; 
+        }
+        
+        .character-box {
+            display: flex;
+            justify-content: flex-end; 
+            align-items: center;   
+            line-height: 1.2;    
+            width: 100%;
+            height: auto;
+            padding-top: 35px;
+        }
+
+        .character-name {
+            padding: 2px 15px; 
+            border: 5px solid rgba(73,121,107,0.7);
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 30px;
+            line-height: 1.2;
+            display: inline-block; 
+            vertical-align: middle;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .character-name:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 10px rgba(73,121,107,0.6);
+        }
+
+        .character-name.playing {
+            background-color: #ffcc00 !important;
+            box-shadow: 0 0 15px rgba(255,204,0,0.8);
+        }
+
+        .colon {
+            font-weight: bold;
+            font-size: 35px;
+            margin-left: 10px; 
+            margin-right: 5px; 
+            line-height: 1.2;
+        }
+
+        .translated-word {
+            position: relative;
+            display: inline-block;
+            margin-top: 0px;
+            background-color: rgba(167,187,174,0.3);
+            padding: 3px 3px;
+            border-radius: 8px;
+            line-height: 1.2;
+        }
+
+        .annotation-top {
+            position: absolute;
+            top: -38px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 25px;
+            color: var(--color12);
+            background-color: rgba(167,187,174,0.7);
+            padding: 5px 10px;
+            border-radius: 8px;
+            white-space: nowrap;
+            line-height: 1;
+            font-weight: normal;
+        }
+
+        .structure-main {
+            background-color: var(--structure-bg);
+            padding: 2px 10px;
+            border-radius: 8px;
+        }
+
+        .structure-dependent {
+            border-bottom: 10px solid var(--structure-bg);
+            padding-bottom: 0px;
+        }
+
+        /* Thanh điều khiển audio - góc dưới bên phải */
+        .floating-controls {
+            position: fixed;
+            bottom: var(--audio-bottom-position);
+            right: 20px;
+            background-color: #f0f0f0;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            display: block;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        #audioPlayer {
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .time-row {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .time-box-group {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .floating-controls p#timeDisplay {
+            font-size: 28px;
+            color: #FFFFFF;
+            background-color: #000000;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 0;
+        }
+
+        .floating-controls .time-box {
+            font-size: 16px;
+            color: #FFFFFF;
+            background-color: #555555;
+            padding: 5px 10px;
+            border-radius: 5px;
+            min-width: 60px;
+        }
+
+        .tua-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .control-button {
+            width: 50px;
+            height: 50px;
+            background-color: #363535;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .control-button:disabled {
+            background-color: #888888;
+            cursor: not-allowed;
+        }
+
+        .control-button:hover:not(:disabled) {
+            background-color: #000000;
+        }
+
+        .pause-play-button {
+            background-color: #FF4500;
+        }
+
+        .pause-play-button:hover {
+            background-color: #CC3700;
+        }
+
+        .toggle-button {
+            background-color: #4682B4;
+        }
+
+        .toggle-button:hover {
+            background-color: #36648B;
+        }
+
+        .loop-button {
+            background-color: #3c923c;
+        }
+
+        .loop-button:hover {
+            background-color: #347d34;
+        }
+
+        .clear-button {
+            background-color: #bc3f13;
+        }
+
+        .clear-button:hover {
+            background-color: #d15124;
+        }
+
+        /* Thanh lựa chọn chế độ */
+        .floating-mode-bar {
+            position: fixed;
+            bottom: 0;
+            min-width: 800px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #59a898;
+            padding: 10px;
+            border-radius: 0;
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.3);
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        .mode-button {
+            padding: 12px 24px;
+            border: 0 solid #cddfdc;
+            background: #b3d6cf; /*b3d6cf 93c5bb*/
+            color: #293437;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 8px;
+            min-width: 120px;
+            transition: all 0.3s;
+        }
+
+        .mode-button.active {
+            border: 3px solid #ffffff;
+            background: #f0f0f0;
+            color: #293437;
+        }
+
+        /* Quiz Container */
+        #quizContainer {
+            display: none;
+            font-family: Arial, sans-serif;
+            width: 100%;
+            max-width: 800px;
+            margin: 2px auto;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        #quizInstructions {
+            font-size: 18px;
+            color: #a7cbc3; /*f7e19c f4f8a6*/
+            background-color: #59a898;
+            padding: 2px;
+            border-radius: 8px;
+                        margin-top: 5px;
+            margin-bottom: 20px;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        .question {
+            margin-bottom: 18px;
+            padding: 16px;
+            color: #293437;
+            border: 0px solid #509788;
+            border-radius: 10px;
+            background-color: #ffffff;
+            font-size: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .question.selected {
+            background-color: #B7D7AA;
+        }
+
+        #result {
+            margin-top: 30px;
+            padding: 20px;
+            display: none;
+            border: 5px solid #509788;
+            border-radius: 10px;
+            font-size: 20px;
+            font-weight: bold;
+            background-color: #ffffff;
+            color: #007a33;
+            line-height: 1.8;
+        }
+
+        .wrong-answer {
+            color: #f65936;
+            margin: 12px 0;
+            font-size: 18px;
+        }
+
+        #submitQuiz {
+            padding: 12px 24px;
+            border: 3px solid #2c544c;
+            background-color: #feb45b;
+            border-radius: 8px;
+            color: black;
+            cursor: pointer;
+            font-size: 20px;
+            font-weight: bold;
+            display: block;
+            margin: 30px auto;
+        }
+
+        #submitQuiz:hover {
+            background-color: #e4a251;
+        }
+
+        /* Tắt highlight khi chạm trên mobile */
+        * {
+            -webkit-tap-highlight-color: transparent;
+            -webkit-tap-highlight-color: rgba(0,0,0,0);
+        }
+
+        .control-button,
+        .mode-button,
+        #submitQuiz,
+        .question {
+            -webkit-appearance: none;
+            outline: none;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .control-button:active,
+        .mode-button:active,
+        #submitQuiz:active,
+        .question:active {
+            opacity: 0.7;
+            transform: scale(0.95);
+            transition: all 0.1s ease;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            :root {
+                --padding-top: 40px;
+                --padding-bottom: 40px;
+                --padding-left: 20px;
+                --padding-right: 20px;
+                --title-font-size: 50px;
+                --neirong-line-height: 2.6;
+                --character-column-width: 80px;
+                --audio-bottom-position: 70px;
+            }
+                        #infoBox { 
+                        width: 95%;
+            height: 80px; 
+                        font-size: clamp(40px, 5vw, 90px);
+                        }
+                        #contactBox { 
+            width: 93%; 
+            height: 40px; 
+            font-size: clamp(15px, 2vw, 25px); 
+            font-weight: bold;
+                        }
+                        #ChuThich { 
+            width: 93%; 
+            height: 20px; 
+            font-size: clamp(12px, 2vw, 25px); 
+            font-weight: normal;
+                        }
+            .text-box {
+                font-size: 20px;
+                padding: 30px 15px;
+                border-width: 6px;
+            }
+
+            .title {
+                font-size: 30px;
+                margin-bottom: 20px;
+            }
+
+            .character-name {
+                font-size: 16px;
+                padding: 4px 10px;
+                border-width: 4px;
+            }
+
+            .colon {
+                font-size: 16px;
+                margin-left: 3px;
+                margin-right: 3px;
+            }
+
+            .annotation-top {
+                font-size: 13px;
+                top: -20px;
+                padding: 2px 2px;
+                border-radius: 1px;
+            }
+
+            .dialogue-grid {
+                gap: 5px;
+                margin-bottom: 20px;
+            }
+
+            .character-box {
+                padding-top: 11px;
+            }
+
+            .floating-controls {
+                padding: 8px;
+            }
+
+            .control-button {
+                width: 40px;
+                height: 40px;
+                font-size: 14px;
+            }
+
+            .floating-controls p#timeDisplay {
+                font-size: 22px;
+                padding: 4px 8px;
+            }
+
+            .floating-controls .time-box {
+                font-size: 13px;
+                min-width: 50px;
+                padding: 4px 8px;
+            }
+
+            .floating-mode-bar {
+                width: 90%;
+                min-width: 100px;
+                padding: 8px;
+                gap: 15px;
+            }
+
+            .mode-button {
+                padding: 10px 18px;
+                font-size: 18px;
+                min-width: 100px;
+            }
+
+            #quizInstructions {
+                font-size: 20px;
+                padding: 10px;
+            }
+
+            .question {
+                font-size: 18px;
+                padding: 14px;
+                border-width: 4px;
+            }
+
+            #result {
+                font-size: 18px;
+                padding: 15px;
+            }
+
+            #submitQuiz {
+                padding: 10px 20px;
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="infoBox">习得越南语</div>
+    <div id="contactBox">讲师-阮玉煌 | Weixin：XiDeYueNanYu</div>
+        <div id="ChuThich">可点击人物播放对应的内容</div>
+
+    <div class="container" id="dialogueContainer">
+        <div class="text-box" id="textDisplay"></div>
+    </div>
+
+    <div id="quizContainer">
+        <div id="quizInstructions">请点击你认为正确的句子（点击一次表示“正确”，再点取消），不点击则表示“错误”。完成后点击“提交”查看结果。</div>
+        <div id="questions"></div>
+        <button type="button" id="submitQuiz">提交</button>
+        <div id="result"></div>
+    </div>
+
+    <!-- Thanh điều khiển audio - góc dưới bên phải -->
+    <div class="floating-controls" id="floatingControls">
+        <audio id="audioPlayer" src="hoithoai.mp3" controls></audio>
+        <div class="time-row">
+            <p id="timeDisplay">00:00</p>
+            <div class="time-box-group">
+                <span class="time-box" id="loopStart">--:--</span>
+                <span class="time-box" id="loopEnd">--:--</span>
+            </div>
+            <div class="button-group">
+                <button class="control-button loop-button" id="loopButton">听</button>
+                <button class="control-button clear-button" id="clearButton">删</button>
+            </div>
+        </div>
+        <div class="tua-buttons">
+            <button class="control-button" id="rewind5sButton">-5s</button>
+            <button class="control-button" id="rewind1sButton">-1s</button>
+            <button class="control-button" id="forward1sButton">+1s</button>
+            <button class="control-button" id="forward5sButton">+5s</button>
+        </div>
+        <div class="action-buttons">
+            <button class="control-button pause-play-button" id="pausePlayButton">播</button>
+            <button class="control-button toggle-button" id="toggleControlsButton">藏</button>
+        </div>
+    </div>
+
+    <!-- Thanh lựa chọn chế độ -->
+    <div class="floating-mode-bar">
+        <button class="mode-button active" id="dialogueMode">会话</button>
+        <button class="mode-button" id="quizMode">回答问题</button>
+    </div>
+
+    <script>
+        
+const text = `
+B8-ÔN TẬP
+┋1:┋ 
+┋A:┋ Chào Mary, em khoẻ không?
+┋B:┋ Chào anh Bill. Em khoẻ. Cảm ơn anh. Còn anh?
+┋A:┋ Anh không khoẻ lắm.
+┋2:┋
+┋A:┋ Chào chị. Xin tự giới thiệu: Tôi là Anna. 
+┋A:┋ Tôi là người Úc.
+┋A:┋ Còn đây là Mary, người Pháp. 
+┋A:┋ Chúng tôi là sinh viên khoa Tiếng Việt. 
+┋A:┋ Rất hân hạnh được làm quen với chị.
+┋3:┋ 
+┋A:┋ Xin lỗi tên chị là gì ạ ?
+┋B:┋ Tôi là Nga. Tôi là giáo viên tiếng Việt. Còn anh ?
+┋A:┋ Tôi là Huy.
+┋B:┋ Anh làm nghề gì?
+┋A:┋ Tôi là giáo viên tiếng Nhật.
+┋4:┋
+┋A:┋ Lan ơi! Quyển từ điển Việt-Anh này thế nào?
+┋B:┋ Nó dày nhưng không tốt lắm.
+┋A:┋ Thế còn quyển từ điển Anh-Việt?
+┋B:┋ Nó cũ nhưng tốt.
+┋5:┋
+┋A:┋ Anna! Kia là ai?
+┋B:┋ Đó là David Thomson, người Mỹ.
+┋A:┋ Còn kia, đó là ai?
+┋B:┋ Đó là Martin, người Đức.
+┋A:┋ Trông Martin trẻ và đẹp trai nhỉ?
+┋6:┋
+┋A:┋ Mary, kia là ai?
+┋B:┋ A, cô Xuân, cô giáo mình đấy.
+┋A:┋ Thế à. Hiện nay, Mary đang học tiếng Việt phải không?
+┋B:┋ Ừ.
+┋A:┋ Cậu học ở đâu?
+┋B:┋ Mình học ở viện Phát triển Ngôn ngữ.
+┋A:┋ Thế Mary sống ở đâu.
+┋B:┋ Ở Bách Khoa.
+┋A:┋ Còn mình hiện đang ở phố Bà Triệu.
+┋7:┋
+┋A:┋ Chào chị.
+┋B:┋ Xin lỗi, anh là ai ạ?
+┋A:┋ Tôi là Martin, giáo viên tiếng Anh.
+┋B:┋ Anh là người Đức phải không?
+┋A:┋ Không. Tôi là người Anh.
+┋B:┋ Hiện nay anh dạy ở đâu?
+┋A:┋ Tôi dạy ở Đại học Quốc gia nhưng tôi sống ở Bách Khoa.
+┋8:┋
+┋A:┋ Lan ơi, em đang làm gì đấy?
+┋B:┋ Em đang học tiếng Anh.
+┋A:┋ Em đã học bài 3 chưa?
+┋B:┋ Rồi ạ.
+┋A:┋ Còn bài 4?
+┋B:┋ Chưa ạ. Ngày mai em sẽ học bài 4.`;
+        const characterMap = {
+            "A": "#e8efea",
+            "B": "#bad0c2",
+            "X": "#e1ff88",
+            "1": "#cc6238",
+            "2": "#cc6238",
+            "3": "#cc6238",
+            "4": "#cc6238",
+            "5": "#cc6238",
+            "6": "#cc6238",
+            "7": "#cc6238",
+            "8": "#cc6238"
+        };
+const dialogueTimings = [
+    { character: "1", start: 1.706667, end: 2.42068 },
+    { character: "A", start: 3.250794, end: 5.149025 },
+    { character: "B", start: 5.508934, end: 9.026757 },
+    { character: "A", start: 9.131247, end: 10.814694 },
+    { character: "2", start: 12.85805, end: 14.019048 },
+    { character: "A", start: 14.710992, end: 19.249342 },
+    { character: "A", start: 19.411882, end: 20.781859 },
+    { character: "A", start: 21.060499, end: 24.195193 },
+    { character: "A", start: 24.613152, end: 27.678186 },
+    { character: "A", start: 27.887166, end: 30.255601 },
+    { character: "3", start: 31.463039, end: 32.647256 },
+    { character: "A", start: 32.972336, end: 35.015692 },
+    { character: "B", start: 35.39644, end: 39.03796 },
+    { character: "A", start: 39.344037, end: 40.378892 },
+    { character: "B", start: 40.642488, end: 41.755446 },
+    { character: "A", start: 42.038566, end: 43.971599 },
+    { character: "4", start: 45.748426, end: 46.558737 },
+    { character: "A", start: 47.417863, end: 50.063578 },
+    { character: "B", start: 50.45409, end: 52.758108 },
+    { character: "A", start: 53.021703, end: 55.228093 },
+    { character: "B", start: 55.579554, end: 57.541874 },
+    { character: "5", start: 60.129013, end: 60.939325 },
+    { character: "A", start: 61.827738, end: 63.428836 },
+    { character: "B", start: 63.633854, end: 65.830482 },
+    { character: "A", start: 66.162416, end: 67.802565 },
+    { character: "B", start: 67.949007, end: 69.43295 },
+    { character: "A", start: 70.008955, end: 72.30321 },
+    { character: "6", start: 75.202758, end: 75.964256 },
+    { character: "A", start: 76.384056, end: 78.248748 },
+    { character: "B", start: 78.414716, end: 80.816362 },
+    { character: "A", start: 80.972566, end: 84.633612 },
+    { character: "B", start: 84.828868, end: 85.551314 },
+    { character: "A", start: 85.902774, end: 87.152411 },
+    { character: "B", start: 87.318379, end: 89.417378 },
+    { character: "A", start: 89.964094, end: 91.867838 },
+    { character: "B", start: 92.092382, end: 93.224866 },
+    { character: "A", start: 93.898498, end: 96.632079 },
+    { character: "7", start: 98.838469, end: 99.580441 },
+    { character: "A", start: 100.000241, end: 100.97652 },
+    { character: "B", start: 101.406082, end: 103.583184 },
+    { character: "A", start: 103.827254, end: 106.560834 },
+    { character: "B", start: 107.009923, end: 108.445053 },
+    { character: "A", start: 108.767225, end: 110.602629 },
+    { character: "B", start: 110.963852, end: 112.652814 },
+    { character: "A", start: 112.857833, end: 116.938678 },
+    { character: "8", start: 119.564868, end: 120.345892 },
+    { character: "A", start: 120.589961, end: 123.089235 },
+    { character: "B", start: 123.157575, end: 124.690332 },
+    { character: "A", start: 124.836774, end: 126.613602 },
+    { character: "B", start: 126.740518, end: 127.531304 },
+    { character: "A", start: 127.736322, end: 128.839517 },
+    { character: "B", start: 129.103113, end: 131.768354 }
+];
+const dictionary = {
+    "tự": "自己",
+    "giới thiệu": "介绍",
+    "Úc": "澳大利亚",
+    "Pháp": "法国",
+    "sinh viên": "学生",
+    "khoa Tiếng Việt": "越南语系",
+    "hân hạnh": "荣幸",
+    "làm quen": "认识",
+    "giáo viên": "教师/老师",
+    "Nhật": "日本",
+    "từ điển": "字典",
+    "dày": "厚",
+    "tốt": "好",
+    "cũ": "旧",
+    "Mỹ": "美国",
+    "Đức": "德国",
+    "trẻ": "年轻",
+    "đẹp trai": "帅",
+    "viện Phát triển Ngôn ngữ": "语言发展学院",
+    "phố": "街",
+    "Anh": "英国",
+    "dạy": "教",
+    "sống": "住"
+};
+const quizData = [
+    { question: "Bill cảm thấy rất khỏe.", correct: false },
+    { question: "Anna là người Úc.", correct: true },
+    { question: "Mary là người Pháp.", correct: true },
+    { question: "Huy là giáo viên tiếng Việt.", correct: false },
+    { question: "Quyển từ điển Việt-Anh tốt.", correct: false },
+    { question: "David Thomson là người Đức.", correct: false },
+    { question: "Martin là người Anh.", correct: true },
+    { question: "Martin dạy ở Đại học Quốc gia.", correct: true },
+    { question: "Lan đang học tiếng Anh.", correct: true },
+    { question: "Lan đã học bài 4 rồi.", correct: false }
+];
+
+        let currentDialogueIndex = 0;
+        let dialogueElements = [];
+        let userSelections = {};
+
+        function renderText(rawText) {
+            let lines = rawText.trim().split('\n');
+            let outputHtml = '';
+
+            if (lines.length > 0) {
+                outputHtml += `<div class="title">${lines[0]}</div>`;
+            }
+
+            for (let i = 1; i < lines.length; i++) {
+                let line = lines[i].trim();
+                if (!line) continue;
+
+                const charMatch = line.match(/┋(.*?):┋/);
+                let charName = charMatch ? charMatch[1] : "";
+                let content = line.replace(/┋.*?:┋/, "").trim();
+
+                content = applyDictionary(content);
+
+                content = content.replace(/╠(.*?)╣/g, (m, c) => {
+                    return c.replace(/(.*?)(┝[^┝┥]*┥|$)/g, (im, dep, main) => {
+                        let res = '';
+                        if (dep) res += `<span class="structure-dependent">${dep}</span>`;
+                        if (main) res += `<span class="structure-main">${main.slice(1, -1)}</span>`;
+                        return res;
+                    });
+                });
+
+                const bgColor = characterMap[charName] || "#ffffff";
+                const dialogueId = `dialogue-${i-1}`;
+                
+                outputHtml += `
+                    <div class="dialogue-grid" id="${dialogueId}">
+                        <div class="character-box">
+                            <span class="character-name" 
+                                  data-index="${i-1}" 
+                                  data-character="${charName}"
+                                  style="background-color: ${bgColor}">
+                                ${charName}
+                            </span>
+                            <span class="colon">:</span>
+                        </div>
+                        <div class="dialogue-content">${content}</div>
+                    </div>`;
+            }
+
+            document.getElementById('textDisplay').innerHTML = outputHtml;
+            dialogueElements = document.querySelectorAll('.dialogue-grid');
+            addCharacterClickEvents();
+        }
+
+        function addCharacterClickEvents() {
+            const characterNames = document.querySelectorAll('.character-name');
+            characterNames.forEach((nameElement, index) => {
+                nameElement.addEventListener('click', function() {
+                    const dialogueIndex = parseInt(this.getAttribute('data-index'));
+                    playDialogue(dialogueIndex);
+                });
+            });
+        }
+
+function applyDictionary(text) {
+    // Sắp xếp từ dài đến ngắn để ưu tiên cụm từ trước
+    const keys = Object.keys(dictionary).sort((a, b) => b.length - a.length);
+    
+    let result = text;
+
+    keys.forEach((key) => {
+        const parts = key.split('@');
+        const mainWord = parts[0]; 
+        const context = parts.length > 1 ? parts[1] : "";
+        const fullSearchTerm = mainWord + context;
+
+        // Sử dụng Regex với Lookbehind và Lookahead để đảm bảo là một từ trọn vẹn
+        // (?<!\w): Không có ký tự chữ cái nào đứng trước
+        // (?!\w): Không có ký tự chữ cái nào đứng sau
+        // Lưu ý: Với tiếng Việt có dấu, ta nên dùng ranh giới khoảng trắng hoặc dấu câu
+        const escapedTerm = fullSearchTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        
+        // Regex này đảm bảo từ phải đứng độc lập (không nằm trong từ khác)
+        const regex = new RegExp(`(?<![a-zA-ZÀ-ỹ])${escapedTerm}(?![a-zA-ZÀ-ỹ])`, 'g');
+
+        const htmlReplacement = `
+            <span class="translated-word">
+                <span class="annotation-top">${dictionary[key]}</span>${mainWord}
+            </span>${context}`;
+
+        // Kiểm tra nếu từ này chưa được bao bọc bởi thẻ HTML nào khác
+        result = result.replace(regex, (match) => {
+            return htmlReplacement;
+        });
+    });
+
+    return result;
+}
+
+        const audioPlayer = document.getElementById("audioPlayer");
+        const timeDisplay = document.getElementById("timeDisplay");
+        const loopStart = document.getElementById("loopStart");
+        const loopEnd = document.getElementById("loopEnd");
+        const loopButton = document.getElementById("loopButton");
+        const clearButton = document.getElementById("clearButton");
+        const rewind5sButton = document.getElementById("rewind5sButton");
+        const rewind1sButton = document.getElementById("rewind1sButton");
+        const forward1sButton = document.getElementById("forward1sButton");
+        const forward5sButton = document.getElementById("forward5sButton");
+        const pausePlayButton = document.getElementById("pausePlayButton");
+        const toggleControlsButton = document.getElementById("toggleControlsButton");
+        const floatingControls = document.getElementById("floatingControls");
+        const tuaButtons = document.querySelector('.tua-buttons');
+
+        function formatTime(seconds) {
+            const minutes = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function updateTimeDisplay() {
+            if (timeDisplay) {
+                timeDisplay.textContent = formatTime(audioPlayer.currentTime);
+            }
+        }
+
+        let customLoopStart = null;
+        let customLoopEnd = null;
+        let clickCount = 0;
+        let isLooping = false;
+        let isDialoguePlaying = false;
+        let controlsVisible = true;
+
+        const updateInterval = setInterval(updateTimeDisplay, 1000);
+
+        timeDisplay.onclick = () => {
+            if (audioPlayer.paused) {
+                clickCount++;
+                if (clickCount === 1) {
+                    customLoopStart = audioPlayer.currentTime;
+                    loopStart.textContent = formatTime(customLoopStart);
+                } else if (clickCount === 2) {
+                    customLoopEnd = audioPlayer.currentTime;
+                    if (customLoopEnd <= customLoopStart) {
+                        customLoopEnd = null;
+                        loopEnd.textContent = "--:--";
+                    } else {
+                        loopEnd.textContent = formatTime(customLoopEnd);
+                    }
+                    clickCount = 0;
+                }
+            }
+        };
+
+        audioPlayer.ontimeupdate = function() {
+            updateTimeDisplay();
+            
+            if (isDialoguePlaying && currentDialogueIndex < dialogueTimings.length) {
+                const timing = dialogueTimings[currentDialogueIndex];
+                if (audioPlayer.currentTime >= timing.end) {
+                    stopDialogue();
+                }
+            }
+            
+            if (isLooping && customLoopStart !== null && customLoopEnd !== null) {
+                if (audioPlayer.currentTime >= customLoopEnd) {
+                    audioPlayer.currentTime = customLoopStart;
+                }
+            }
+        };
+
+        function playDialogue(index) {
+            if (index >= 0 && index < dialogueTimings.length) {
+                stopDialogue();
+                currentDialogueIndex = index;
+                const timing = dialogueTimings[currentDialogueIndex];
+                
+                audioPlayer.currentTime = timing.start;
+                audioPlayer.play();
+                
+                isDialoguePlaying = true;
+                pausePlayButton.textContent = "停";
+                highlightCharacterName(index, true);
+            }
+        }
+
+        function stopDialogue() {
+            audioPlayer.pause();
+            pausePlayButton.textContent = "播";
+
+            document.querySelectorAll('.character-name').forEach(name => {
+                name.classList.remove('playing');
+            });
+
+            isDialoguePlaying = false;
+        }
+
+        function highlightCharacterName(index, isPlaying) {
+            const characterNames = document.querySelectorAll('.character-name');
+            characterNames.forEach((name, i) => {
+                name.classList.remove('playing');
+                if (i === index && isPlaying) {
+                    name.classList.add('playing');
+                }
+            });
+        }
+
+        rewind5sButton.onclick = () => { if (!isLooping) audioPlayer.currentTime = Math.max(0, audioPlayer.currentTime - 5); updateTimeDisplay(); };
+        rewind1sButton.onclick = () => { if (!isLooping) audioPlayer.currentTime = Math.max(0, audioPlayer.currentTime - 1); updateTimeDisplay(); };
+        forward1sButton.onclick = () => { if (!isLooping) audioPlayer.currentTime = Math.min(audioPlayer.duration, audioPlayer.currentTime + 1); updateTimeDisplay(); };
+        forward5sButton.onclick = () => { if (!isLooping) audioPlayer.currentTime = Math.min(audioPlayer.duration, audioPlayer.currentTime + 5); updateTimeDisplay(); };
+
+        pausePlayButton.onclick = () => {
+            if (audioPlayer.paused) {
+                audioPlayer.play();
+                pausePlayButton.textContent = "停";
+                if (isDialoguePlaying) highlightCharacterName(currentDialogueIndex, true);
+            } else {
+                audioPlayer.pause();
+                pausePlayButton.textContent = "播";
+                if (isDialoguePlaying) stopDialogue();
+            }
+        };
+
+        loopButton.onclick = () => {
+            if (customLoopStart !== null && customLoopEnd !== null) {
+                audioPlayer.currentTime = customLoopStart;
+                audioPlayer.play();
+                isLooping = true;
+                rewind5sButton.disabled = true;
+                rewind1sButton.disabled = true;
+                forward1sButton.disabled = true;
+                forward5sButton.disabled = true;
+                pausePlayButton.textContent = "停";
+            }
+        };
+
+        clearButton.onclick = () => {
+            customLoopStart = null;
+            customLoopEnd = null;
+            loopStart.textContent = "--:--";
+            loopEnd.textContent = "--:--";
+            clickCount = 0;
+            isLooping = false;
+            rewind5sButton.disabled = false;
+            rewind1sButton.disabled = false;
+            forward1sButton.disabled = false;
+            forward5sButton.disabled = false;
+        };
+
+        toggleControlsButton.onclick = () => {
+            if (controlsVisible) {
+                timeDisplay.style.display = "none";
+                tuaButtons.style.display = "none";
+                pausePlayButton.style.display = "none";
+                loopStart.style.display = "none";
+                loopEnd.style.display = "none";
+                loopButton.style.display = "none";
+                clearButton.style.display = "none";
+                toggleControlsButton.textContent = "示";
+                controlsVisible = false;
+            } else {
+                timeDisplay.style.display = "inline-block";
+                tuaButtons.style.display = "flex";
+                pausePlayButton.style.display = "inline-flex";
+                loopStart.style.display = "inline-block";
+                loopEnd.style.display = "inline-block";
+                loopButton.style.display = "inline-flex";
+                clearButton.style.display = "inline-flex";
+                toggleControlsButton.textContent = "藏";
+                controlsVisible = true;
+            }
+        };
+
+        audioPlayer.onpause = audioPlayer.onended = function() {
+            pausePlayButton.textContent = "播";
+            stopDialogue();
+        };
+
+        function loadQuiz() {
+            const questionsDiv = document.getElementById('questions');
+            questionsDiv.innerHTML = '';
+            quizData.forEach((item, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                questionDiv.textContent = `Câu ${index + 1}: ${item.question}`;
+                if (userSelections[index] === true) questionDiv.classList.add('selected');
+                questionDiv.onclick = () => {
+                    questionDiv.classList.toggle('selected');
+                    userSelections[index] = questionDiv.classList.contains('selected');
+                };
+                questionsDiv.appendChild(questionDiv);
+            });
+        }
+
+        function checkAnswers() {
+            let score = 0;
+            const total = quizData.length;
+            let wrongAnswers = [];
+
+            quizData.forEach((item, index) => {
+                const userAnswer = userSelections[index] === true;
+                const correctAnswer = item.correct;
+
+                if (userAnswer === correctAnswer) {
+                    score++;
+                } else {
+                    const userChoice = userAnswer ? "正确" : "错误";
+                    const correctChoice = correctAnswer ? "正确" : "错误";
+                    wrongAnswers.push({
+                        num: index + 1,
+                        content: item.question,
+                        user: userChoice,
+                        correct: correctChoice
+                    });
+                }
+            });
+
+            const resultDiv = document.getElementById('result');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = `<h3>结果: ${score}/${total} 正确 (${(score/total * 100).toFixed(2)}%)</h3>`;
+
+                                                if (wrongAnswers.length === 0) {
+                                resultDiv.innerHTML += '<p style="color:#007a33; font-size:22px;">恭喜！全部正确！</p>';
+                        } /* else {
+                                resultDiv.innerHTML += '<h4 style="color:#f65936;">错题回顾:</h4>';
+                                wrongAnswers.forEach(wrong => {
+                                        resultDiv.innerHTML += `
+                                                <div class="wrong-answer">
+                                                        第 ${wrong.num} 题: ${wrong.content}<br>
+                                                        你的选择: <strong>${wrong.user}</strong> → 正确答案: <strong>${wrong.correct}</strong>
+                                                </div>`;
+                                });
+                        } */
+
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        const dialogueModeButton = document.getElementById('dialogueMode');
+        const quizModeButton = document.getElementById('quizMode');
+        const dialogueContainer = document.getElementById('dialogueContainer');
+        const quizContainer = document.getElementById('quizContainer');
+
+        dialogueModeButton.addEventListener('click', () => {
+            dialogueContainer.style.display = 'flex';
+            quizContainer.style.display = 'none';
+            floatingControls.style.display = 'block';
+            dialogueModeButton.classList.add('active');
+            quizModeButton.classList.remove('active');
+        });
+
+        quizModeButton.addEventListener('click', () => {
+            dialogueContainer.style.display = 'none';
+            quizContainer.style.display = 'block';
+            floatingControls.style.display = 'none';
+            audioPlayer.pause();
+            quizModeButton.classList.add('active');
+            dialogueModeButton.classList.remove('active');
+            loadQuiz();
+            document.getElementById('result').style.display = 'none';
+        });
+
+        document.getElementById('submitQuiz').addEventListener('click', checkAnswers);
+
+        renderText(text);
+        audioPlayer.onloadedmetadata = () => updateTimeDisplay();
+    </script>
+</body>
+</html>

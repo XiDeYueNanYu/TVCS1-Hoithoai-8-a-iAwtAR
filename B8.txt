@@ -1,0 +1,52 @@
+B8-ÔN TẬP
+1: 
+A: Chào Mary, em khoẻ không?
+B: Chào anh Bill. Em khoẻ. Cảm ơn anh. Còn anh?
+A: Anh không khoẻ lắm.
+2:
+A: Chào chị. Xin tự giới thiệu: Tôi là Anna. Tôi là người Úc.
+A: Còn đây là Mary, người Pháp. 
+A: Chúng tôi là sinh viên khoa Tiếng Việt. 
+A: Rất hân hạnh được làm quen với chị.
+3:
+A: Xin lỗi tên chị là gì ạ ?
+B: Tôi là Nga. Tôi là giáo viên tiếng Việt. Còn anh ?
+A: Tôi là Huy.
+B: Anh làm nghề gì?
+A: Tôi là giáo viên tiếng Nhật.
+4:
+A: Lan ơi! Quyển từ điển Việt-Anh này thế nào?
+B: Nó dày nhưng không tốt lắm.
+A: Thế còn quyển từ điển Anh-Việt?
+B: Nó cũ nhưng tốt.
+5:
+A: Anna! Kia là ai?
+B: Đó là David Thomson, người Mỹ.
+A: Còn kia, đó là ai?
+B: Đó là Martin, người Đức.
+A: Trông Martin trẻ và đẹp trai nhỉ?
+6:
+A: Mary, kia là ai?
+B: A, cô Xuân, cô giáo mình đấy.
+A: Thế à. Hiện nay, Mary đang học tiếng Việt phải không?
+B: Ừ.
+A: Cậu học ở đâu?
+B: Mình học ở viện Phát triển Ngôn ngữ.
+A: Thế Mary sống ở đâu.
+B: Ở Bách Khoa.
+A: Còn mình hiện đang ở phố Bà Triệu.
+7:
+A: Chào chị.
+B: Xin lỗi, anh là ai ạ?
+A: Tôi là Martin, giáo viên tiếng Anh.
+B: Anh là người Đức phải không?
+A: Không. Tôi là người Anh.
+B: Hiện nay anh dạy ở đâu?
+A: Tôi dạy ở Đại học Quốc gia nhưng tôi sống ở Bách Khoa.
+8:
+A: Lan ơi, em đang làm gì đấy?
+B: Em đang học tiếng Anh.
+A: Em đã học bài 3 chưa?
+B: Rồi ạ.
+A: Còn bài 4?
+B: Chưa ạ. Ngày mai em sẽ học bài 4.
